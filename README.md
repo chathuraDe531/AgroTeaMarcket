@@ -1,50 +1,202 @@
-# Welcome to your Expo app 👋
+# AgroTea Market 🍃
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile application for tea market management with Supabase authentication.
 
-## Get started
+## 🌟 Features
 
-1. Install dependencies
+- **User Authentication** - Secure signup and login with Supabase
+- **Email/Phone Login** - Support for both email and phone number authentication
+- **Session Persistence** - Auto-login on app restart
+- **User Profiles** - Store and manage user information
+- **Location-based** - Support for multiple tea market locations
+- **Modern UI** - Beautiful gradient designs with smooth animations
 
-   ```bash
-   npm install
-   ```
+## 🚀 Quick Start
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### 1. Install Dependencies
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Set Up Supabase Authentication
 
-## Learn more
+**Important:** Before running the app, you need to configure Supabase authentication.
 
-To learn more about developing your project with Expo, look at the following resources:
+📖 **Follow the setup guide:** [QUICKSTART.md](./QUICKSTART.md)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Or use the detailed guide: [SUPABASE_SETUP.md](./SUPABASE_SETUP.md)
 
-## Join the community
+**Quick Setup:**
+1. Create a Supabase project at https://supabase.com
+2. Get your Project URL and anon key from Settings → API
+3. Update `config/supabase.ts` with your credentials
+4. Enable Email authentication in Supabase dashboard
 
-Join our community of developers creating universal apps.
+### 3. Start the App
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm start
+```
+
+Then choose your platform:
+- Press `a` for Android emulator
+- Press `i` for iOS simulator
+- Scan QR code with Expo Go app
+
+## 📁 Project Structure
+
+```
+AgroTeaMarcket/
+├── app/                    # App screens (file-based routing)
+│   ├── (tabs)/            # Tab navigation screens
+│   ├── login.tsx          # Login screen
+│   ├── signup.tsx         # Signup screen
+│   └── _layout.tsx        # Root layout
+├── components/            # Reusable components
+│   ├── UserProfile.tsx    # User profile display
+│   └── ProtectedRoute.tsx # Route protection wrapper
+├── context/              # React Context providers
+│   └── AuthContext.tsx   # Authentication context
+├── config/               # Configuration files
+│   └── supabase.ts       # Supabase client setup
+├── constants/           # App constants
+```
+
+## 🔐 Authentication
+
+This app uses **Supabase** for authentication, providing:
+
+- ✅ Secure user signup and login
+- ✅ Email/Phone number support
+- ✅ Session management
+- ✅ Password encryption
+- ✅ User metadata storage
+
+### Using Authentication in Your Code
+
+```typescript
+import { useAuth } from '../context/AuthContext';
+
+function MyComponent() {
+  const { user, isAuthenticated, signOut } = useAuth();
+  
+  if (!isAuthenticated) {
+    return <Text>Please log in</Text>;
+  }
+  
+  return (
+    <View>
+      <Text>Welcome, {user?.user_metadata?.first_name}!</Text>
+      <Button title="Logout" onPress={signOut} />
+    </View>
+  );
+}
+```
+
+### Protecting Routes
+
+```typescript
+import { ProtectedRoute } from '../components/ProtectedRoute';
+
+export default function DashboardScreen() {
+  return (
+    <ProtectedRoute>
+      <View>
+        <Text>This content requires authentication</Text>
+      </View>
+    </ProtectedRoute>
+  );
+}
+```
+
+## 📚 Documentation
+
+- **[QUICKSTART.md](./QUICKSTART.md)** - Fast setup guide (5 minutes)
+- **[SUPABASE_SETUP.md](./SUPABASE_SETUP.md)** - Detailed Supabase configuration
+- **[INTEGRATION_SUMMARY.md](./INTEGRATION_SUMMARY.md)** - Complete integration details
+- **[SETUP_CHECKLIST.md](./SETUP_CHECKLIST.md)** - Step-by-step checklist
+
+## 🛠️ Tech Stack
+
+- **Framework:** React Native with Expo
+- **Navigation:** Expo Router (file-based routing)
+- **Authentication:** Supabase
+- **Storage:** AsyncStorage (session persistence)
+- **UI:** React Native components with custom styling
+- **Icons:** @expo/vector-icons
+- **Gradients:** expo-linear-gradient
+
+## 📱 Screens
+
+- **Login** - Email/Phone and password authentication
+- **Signup** - User registration with profile information
+- **Dashboard** - Main app interface (tabs)
+- **Profile** - User profile management
+
+## 🔧 Development
+
+### Available Scripts
+
+```bash
+npm start          # Start Expo development server
+npm run android    # Run on Android
+npm run ios        # Run on iOS
+npm run web        # Run on web
+npm run lint       # Run ESLint
+```
+
+### Environment Variables
+
+Create a `.env` file (use `.env.example` as template):
+
+```env
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your-anon-key
+```
+
+**Note:** `.env` is in `.gitignore` to protect your credentials.
+
+## 🔒 Security
+
+- Supabase credentials should never be committed to version control
+- Use environment variables for production
+- Enable Row Level Security (RLS) in Supabase
+- Implement proper password policies
+- Enable email confirmation for production
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**"Cannot find module '@supabase/supabase-js'"**
+```bash
+npm install
+```
+
+**"Invalid credentials" error**
+- Check `config/supabase.ts` has correct URL and key
+- Verify Supabase project is active
+
+**App won't start**
+```bash
+npm install
+npx expo start --clear
+```
+
+See [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) for more troubleshooting tips.
+
+## 📞 Support
+
+- [Expo Documentation](https://docs.expo.dev/)
+- [Supabase Documentation](https://supabase.com/docs)
+- [React Native Documentation](https://reactnative.dev/)
+
+## 📄 License
+
+This project is private and proprietary.
+
+---
+
+**Ready to get started?** Follow the [QUICKSTART.md](./QUICKSTART.md) guide!
+

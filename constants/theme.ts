@@ -5,8 +5,8 @@
 
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const tintColorLight = '#1E5128';
+const tintColorDark = '#A5D6A7';
 
 export const Colors = {
   light: {
