@@ -1,113 +1,170 @@
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Dimensions,
+  Platform,
+  TouchableOpacity,
+  Animated,
+} from 'react-native';
 import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
+
+import { useColorScheme } from '@/hooks/use-color-scheme';
+
+const { width } = Dimensions.get('window');
 
 export default function WelcomeScreen() {
-    const handleGetStarted = () => {
-        // Navigate to the login screen
-        router.push('/login');
-    };
+  const colorScheme = useColorScheme() ?? 'light';
+  const isDark = colorScheme === 'dark';
 
-    return (
-        <View style={styles.container}>
-            <StatusBar style="dark" />
+  // Entry animations
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(40)).current;
+  // Pulsing tap hint
+  const pulseAnim = useRef(new Animated.Value(1)).current;
 
-            <View style={styles.contentContainer}>
-                <View style={styles.circleBorder}>
-                    <View style={styles.circleInner}>
-                        <Image
-                            source={require('../assets/images/tea-leaf.png')}
-                            style={styles.image}
-                            contentFit="contain"
-                        />
-                    </View>
-                </View>
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 900,
+        useNativeDriver: true,
+      }),
+      Animated.timing(slideAnim, {
+        toValue: 0,
+        duration: 900,
+        useNativeDriver: true,
+      }),
+    ]).start();
 
-                <Text style={styles.title}>AgroTea</Text>
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulseAnim, {
+          toValue: 0.3,
+          duration: 900,
+          useNativeDriver: true,
+        }),
+        Animated.timing(pulseAnim, {
+          toValue: 1,
+          duration: 900,
+          useNativeDriver: true,
+        }),
+      ])
+    ).start();
+  }, []);
 
-                <TouchableOpacity style={styles.button} onPress={handleGetStarted}>
-                    <Text style={styles.buttonText}>Get Started</Text>
-                </TouchableOpacity>
+  const handlePress = () => {
+    router.replace('/login');
+  };
+
+  return (
+    <SafeAreaView
+      style={[
+        styles.safeArea,
+        { backgroundColor: isDark ? '#121212' : '#F0FFF4' },
+      ]}
+    >
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <TouchableOpacity
+        activeOpacity={1}
+        style={styles.touchable}
+        onPress={handlePress}
+      >
+        <LinearGradient
+          colors={
+            isDark
+              ? ['#121212', '#1B3C23', '#081108']
+              : ['#F0FFF4', '#C6F6D5', '#9AE6B4']
+          }
+          style={styles.gradient}
+        >
+          <Animated.View
+            style={[
+              styles.content,
+              { opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
+            ]}
+          >
+            {/* Logo — same image used in login.tsx */}
+            <View style={styles.logoWrapper}>
+              <Image
+                source={require('../assets/images/agro-tea-market-logo.png')}
+                style={[styles.logo, { width: width * 0.72, height: width * 0.72 }]}
+                contentFit="contain"
+                priority="high"
+              />
             </View>
 
-            <Text style={styles.footer}>Powered by C LTC</Text>
-        </View>
-    );
+            {/* Pulsing tap hint */}
+            <Animated.Text
+              style={[
+                styles.tapHint,
+                {
+                  opacity: pulseAnim,
+                  color: isDark ? '#A5D6A7' : '#006400',
+                },
+              ]}
+            >
+              Tap anywhere to continue
+            </Animated.Text>
+          </Animated.View>
+
+          {/* Footer */}
+          <Text
+            style={[
+              styles.footer,
+              { color: isDark ? '#A5D6A7' : '#555' },
+            ]}
+          >
+            Powered by{' '}
+            <Text style={[styles.footerBold, { color: isDark ? '#A5D6A7' : '#1E5128' }]}>
+              C LTC
+            </Text>
+          </Text>
+        </LinearGradient>
+      </TouchableOpacity>
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#8BC38F', // Muted Green Background
-        alignItems: 'center',
-        justifyContent: 'center',
-        position: 'relative',
-    },
-    contentContainer: {
-        alignItems: 'center',
-    },
-    circleBorder: {
-        width: 260,
-        height: 260,
-        borderRadius: 130,
-        backgroundColor: '#32CD32', // Bright Green Border
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 6, // Thickness of the border
-        marginBottom: 40,
-        shadowColor: "#000",
-        shadowOffset: {
-            width: 0,
-            height: 4,
-        },
-        shadowOpacity: 0.25,
-        shadowRadius: 3.84,
-        elevation: 8,
-    },
-    circleInner: {
-        width: '100%',
-        height: '100%',
-        borderRadius: 130,
-        backgroundColor: 'white',
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    image: {
-        width: 160,
-        height: 160,
-    },
-    title: {
-        fontSize: 42,
-        fontWeight: 'bold',
-        color: '#000',
-        letterSpacing: 1,
-        marginBottom: 20,
-    },
-    button: {
-        backgroundColor: '#1E5128', // Darker Green for good contrast
-        paddingVertical: 16,
-        paddingHorizontal: 60,
-        borderRadius: 30,
-        marginTop: 30,
-        elevation: 5,
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.2,
-        shadowRadius: 4,
-    },
-    buttonText: {
-        color: 'white',
-        fontSize: 18,
-        fontWeight: 'bold',
-        letterSpacing: 0.5,
-    },
-    footer: {
-        position: 'absolute',
-        bottom: 40,
-        fontSize: 14,
-        color: '#2F4F2F',
-        fontWeight: '500',
-        opacity: 0.8,
-    },
+  safeArea: {
+    flex: 1,
+  },
+  touchable: {
+    flex: 1,
+  },
+  gradient: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+  },
+  content: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  logoWrapper: {
+    marginBottom: 36,
+  },
+  logo: {
+  },
+  tapHint: {
+    fontSize: 15,
+    fontWeight: '600',
+    letterSpacing: 0.5,
+  },
+  footer: {
+    position: 'absolute',
+    bottom: Platform.OS === 'android' ? 24 : 16,
+    fontSize: 13,
+    fontWeight: '500',
+  },
+  footerBold: {
+    fontWeight: '700',
+  },
 });

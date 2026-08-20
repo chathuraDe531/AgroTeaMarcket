@@ -19,11 +19,12 @@ import { useAuth } from "../../context/AuthContext";
 const { width } = Dimensions.get("window");
 
 const GRID_ITEMS = [
+  // Required 3-column layout order: Sell, Status, Earn, Agent, Payment, Chaya.
   { id: 1, label: "Sell", icon: "cart-outline", type: "ion" },
-  { id: 2, label: "Earn", icon: "cash-outline", type: "ion" },
-  { id: 3, label: "Status", icon: "stats-chart-outline", type: "ion" },
-  { id: 4, label: "Payment", icon: "card-outline", type: "ion" },
-  { id: 5, label: "Agent", icon: "people-outline", type: "ion" },
+  { id: 2, label: "Status", icon: "stats-chart-outline", type: "ion" },
+  { id: 3, label: "Earn", icon: "cash-outline", type: "ion" },
+  { id: 4, label: "Agent", icon: "people-outline", type: "ion" },
+  { id: 5, label: "Payment", icon: "card-outline", type: "ion" },
   { id: 6, label: "Chaya", icon: "leaf-outline", type: "ion" },
 ];
 
@@ -134,10 +135,10 @@ export default function Dashboard() {
             onPress={handleProfilePress}
           >
             <LinearGradient
-              colors={["#FF8A80", "#FF5252"]}
+              colors={["#2E7D32", "#66BB6A", "#A5D6A7"]}
               style={styles.profilePlaceholder}
             >
-              <Ionicons name="person" size={30} color="#FFF" />
+              <Ionicons name="person" size={28} color="#F5FFF5" />
             </LinearGradient>
           </TouchableOpacity>
           <View style={styles.userInfo}>
@@ -170,7 +171,9 @@ export default function Dashboard() {
             <View
               style={[
                 styles.whitePill,
-                { backgroundColor: colorScheme === "dark" ? "#222" : "#FFF" },
+                {
+                  backgroundColor: colorScheme === "dark" ? "#1E2A20" : "#FFF",
+                },
               ]}
             >
               <Text style={[styles.kgText, { color: currentColors.text }]}>
@@ -179,7 +182,7 @@ export default function Dashboard() {
               <Text
                 style={[
                   styles.dateText,
-                  { color: colorScheme === "dark" ? "#888" : "#666" },
+                  { color: colorScheme === "dark" ? "#A9C7AD" : "#666" },
                 ]}
               >
                 {currentDate}
@@ -217,7 +220,8 @@ export default function Dashboard() {
                   styles.monthCircle,
                   {
                     backgroundColor: currentColors.background,
-                    borderColor: colorScheme === "dark" ? "#333" : "#eee",
+                    borderColor: colorScheme === "dark" ? "#EAF7EC" : "#66BB6A",
+                    shadowColor: colorScheme === "dark" ? "#A5D6A7" : "#4CAF50",
                   },
                   activeMonth === month.id && styles.activeMonth,
                 ]}
@@ -253,7 +257,13 @@ export default function Dashboard() {
             {GRID_ITEMS.map((item) => (
               <TouchableOpacity
                 key={item.id}
-                style={styles.gridItem}
+                style={[
+                  styles.gridItem,
+                  {
+                    backgroundColor:
+                      colorScheme === "dark" ? "#152B1A" : "#FFFFFF",
+                  },
+                ]}
                 onPress={() => handleGridPress(item)}
               >
                 <View
@@ -261,14 +271,14 @@ export default function Dashboard() {
                     styles.iconContainer,
                     {
                       backgroundColor:
-                        colorScheme === "dark" ? "#1A2A1C" : "#FFF",
+                        colorScheme === "dark" ? "#1D3A26" : "#EAF8EC",
                     },
                   ]}
                 >
                   <Ionicons
                     name={item.icon as any}
-                    size={32}
-                    color={colorScheme === "dark" ? "#A5D6A7" : "#444"}
+                    size={30}
+                    color={colorScheme === "dark" ? "#CDECCF" : "#2E7D32"}
                   />
                 </View>
                 <Text style={[styles.gridLabel, { color: currentColors.text }]}>
@@ -313,7 +323,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 2,
-    borderColor: "#FFF",
+    borderColor: "#F5FFF5",
+    shadowColor: "#2E7D32",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+    elevation: 4,
   },
   userInfo: {
     flex: 1,
@@ -342,15 +357,17 @@ const styles = StyleSheet.create({
   balanceCard: {
     width: width * 0.9,
     height: 180,
-    borderRadius: 25,
+    borderRadius: 28,
     padding: 20,
     alignItems: "center",
     justifyContent: "center",
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 3,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.12,
+    shadowRadius: 12,
+    elevation: 5,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.2)",
   },
   whitePill: {
     backgroundColor: "#FFFFFF",
@@ -361,8 +378,8 @@ const styles = StyleSheet.create({
     marginBottom: 15,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
     elevation: 2,
     minWidth: 160,
   },
@@ -444,17 +461,20 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     justifyContent: "center",
     alignItems: "center",
-    shadowColor: "#000",
+    shadowColor: "#4CAF50",
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    shadowOpacity: 0.18,
+    shadowRadius: 6,
     elevation: 3,
-    borderWidth: 1,
-    borderColor: "#eee",
+    borderWidth: 3,
+    borderColor: "#66BB6A",
   },
   activeMonth: {
     backgroundColor: "#4CAF50",
-    borderColor: "#388E3C",
+    borderColor: "#F3FFF4",
+    shadowColor: "#2E7D32",
+    shadowOpacity: 0.28,
+    borderWidth: 3,
   },
   monthText: {
     fontSize: 14,
@@ -467,28 +487,44 @@ const styles = StyleSheet.create({
   },
   gridSection: {
     backgroundColor: "#DAF7DC",
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
-    paddingTop: 35,
-    paddingHorizontal: 20,
-    paddingBottom: 100,
-    marginTop: -20,
-    minHeight: 450,
+    borderTopLeftRadius: 36,
+    borderTopRightRadius: 36,
+    paddingTop: 24,
+    paddingHorizontal: 16,
+    paddingBottom: 24,
+    marginTop: -12,
+    minHeight: 240,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 4,
   },
   gridContainer: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    gap: 20,
+    alignItems: "flex-start",
+    rowGap: 18,
   },
   gridItem: {
-    width: "30%",
+    width: "31%",
     alignItems: "center",
-    marginBottom: 25,
+    justifyContent: "center",
+    paddingVertical: 16,
+    paddingHorizontal: 8,
+    borderRadius: 20,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 3,
+    borderWidth: 1,
+    borderColor: "rgba(76, 175, 80, 0.08)",
   },
   iconContainer: {
-    width: 75,
-    height: 75,
+    width: 72,
+    height: 72,
     backgroundColor: "#FFFFFF",
     borderRadius: 22,
     justifyContent: "center",
@@ -496,13 +532,14 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.1,
+    shadowOpacity: 0.08,
     shadowRadius: 5,
-    elevation: 4,
+    elevation: 3,
   },
   gridLabel: {
-    fontSize: 15,
+    fontSize: 14,
     color: "#222",
     fontWeight: "600",
+    textAlign: "center",
   },
 });

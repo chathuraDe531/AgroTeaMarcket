@@ -2,22 +2,42 @@ import { FontAwesome, Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import React, { useState } from "react";
+import { Image } from "expo-image";
+import React, { useState, useRef } from "react";
 import {
-    ActivityIndicator,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  Dimensions,
 } from "react-native";
 
 import { Colors } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
-import { useRef } from "react";
 import { useAuth } from "../context/AuthContext";
+
+const { width } = Dimensions.get("window");
+
+function BrandHeader() {
+  const logoSize = Math.min(width * 0.65, 240);
+
+  return (
+    <View style={styles.brandSection}>
+      <View style={[styles.brandLogoWrapper, { width: logoSize, height: logoSize }]}>
+        <Image
+          source={require("../assets/images/agro-tea-market-logo.png")}
+          style={styles.brandLogo}
+          contentFit="contain"
+          priority="high"
+        />
+      </View>
+    </View>
+  );
+}
 
 export default function LoginScreen() {
   const { signIn, signInWithPhone, loading } = useAuth();
@@ -60,6 +80,10 @@ export default function LoginScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
+          <View style={styles.brandContainer}>
+            <BrandHeader />
+          </View>
+
           <View style={styles.card}>
             {/* Email/Phone Field */}
             <Text
@@ -225,10 +249,24 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: "center",
   },
+  brandContainer: {
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  brandSection: {
+    alignItems: "center",
+    width: "100%",
+  },
+  brandLogoWrapper: {
+  },
+  brandLogo: {
+    width: "100%",
+    height: "100%",
+  },
   card: {
     padding: 20,
     borderRadius: 20,
-    // Add extra space if needed to match the spacious feel
+    marginTop: 8,
   },
   label: {
     fontSize: 16,

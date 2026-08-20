@@ -41,7 +41,7 @@ export default function SecurityScreen() {
   };
 
   const handleBack = () => {
-    router.back();
+    router.replace('/login');
   };
 
   const handleSetPinInfo = () => {
@@ -98,7 +98,7 @@ export default function SecurityScreen() {
                   <Text
                     style={[styles.pinDigit, { color: currentColors.text }]}
                   >
-                    {pin[index] || ""}
+                    {pin[index] ? '●' : ''}
                   </Text>
                 </View>
               ))}
